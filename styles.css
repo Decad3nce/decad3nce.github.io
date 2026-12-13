@@ -1,0 +1,355 @@
+/* ==========================================================================
+   Adnan Begovic - Swiss Typographic CV
+   Zero-dependency static CSS with print-to-PDF support
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: #ffffff;
+  color: #111111;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: #1a1a1a;
+  background: #ffffff;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #bdbdbd;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.15s ease, color 0.15s ease;
+}
+
+a:hover {
+  color: #000000;
+  text-decoration-color: #111111;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 2px;
+}
+
+.page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 64px 28px 96px;
+}
+
+/* Masthead */
+.masthead {
+  margin-bottom: 52px;
+}
+
+.masthead-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  margin-bottom: 24px;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 26%;
+  flex-shrink: 0;
+  filter: grayscale(15%);
+}
+
+.masthead-identity {
+  flex: 1;
+}
+
+.name {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin: 0 0 4px;
+  color: #000000;
+}
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 16px;
+}
+
+.headline {
+  margin: 0;
+  font-size: 14.5px;
+  color: #444444;
+}
+
+.location {
+  margin: 4px 0 0;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: #737373;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+  color: #525252;
+}
+
+.print-link {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: #bdbdbd;
+  text-underline-offset: 3px;
+}
+
+.print-link:hover {
+  color: #000000;
+  text-decoration-color: #111111;
+}
+
+.summary {
+  padding-top: 20px;
+  border-top: 1px solid #e5e5e5;
+  color: #333333;
+  max-width: 68ch;
+}
+
+.summary p {
+  margin: 0 0 12px;
+}
+
+.summary p:last-child {
+  margin-bottom: 0;
+}
+
+/* Sections */
+.section {
+  margin-bottom: 48px;
+}
+
+.section-heading {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #737373;
+  margin: 0 0 24px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #111111;
+}
+
+/* Experience */
+.org {
+  margin-bottom: 34px;
+}
+
+.org:last-child {
+  margin-bottom: 0;
+}
+
+.org-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #ebebeb;
+}
+
+.org-name {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: #000000;
+}
+
+.org-tenure {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: #737373;
+}
+
+.role {
+  display: grid;
+  grid-template-columns: 162px minmax(0, 1fr);
+  gap: 0 24px;
+  margin-bottom: 22px;
+}
+
+.role:last-child {
+  margin-bottom: 0;
+}
+
+.role-meta,
+.entry-meta {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #737373;
+  padding-top: 2px;
+}
+
+.role-meta span,
+.entry-meta span {
+  display: block;
+}
+
+.role-loc {
+  color: #999999;
+}
+
+.role-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  margin: 0 0 2px;
+  color: #111111;
+}
+
+.role-scope {
+  font-size: 13.5px;
+  color: #555555;
+  margin: 0 0 8px;
+}
+
+.bullets {
+  margin: 0;
+  padding-left: 16px;
+  color: #2b2b2b;
+}
+
+.bullets li {
+  margin-bottom: 5px;
+}
+
+.bullets li:last-child {
+  margin-bottom: 0;
+}
+
+.bullets li::marker {
+  color: #a3a3a3;
+}
+
+/* Patents, Projects, Education */
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 162px minmax(0, 1fr);
+  gap: 0 24px;
+}
+
+.entry-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  margin: 0 0 2px;
+  color: #111111;
+}
+
+.entry-sub {
+  font-size: 13px;
+  color: #666666;
+  margin: 0 0 4px;
+}
+
+.entry-desc {
+  margin: 0;
+  color: #3a3a3a;
+  font-size: 14px;
+}
+
+/* Footer */
+.colophon {
+  margin-top: 56px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e5e5;
+  display: flex;
+  justify-content: space-between;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: #737373;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 36px 20px 64px;
+  }
+
+  .masthead-top {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .role,
+  .entry {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .role-meta span,
+  .entry-meta span {
+    display: inline;
+    margin-right: 10px;
+  }
+}
+
+@media print {
+  @page {
+    margin: 0.55in;
+  }
+
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+
+  body {
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+
+  .print-link,
+  .colophon {
+    display: none;
+  }
+
+  .role,
+  .entry {
+    break-inside: avoid;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
